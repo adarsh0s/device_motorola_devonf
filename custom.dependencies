@@ -1,24 +1,27 @@
 [
   {
     "repository": "devonf-sources/android_device_motorola_devonf-kernel",
-    "target_path": "device/motorola/devonf-kernel"
+    "target_path": "device/motorola/devonf-kernel",
+    "branch": "seventeen"
   },
   {
     "repository": "devonf-sources/proprietary_vendor_motorola_devonf",
-    "target_path": "vendor/motorola/devonf"
+    "target_path": "vendor/motorola/devonf",
+    "branch": "seventeen"
   },
   {
     "repository": "devonf-sources/proprietary_vendor_motorola_devonf-motcamera",
-    "target_path": "vendor/motorola/devonf-motcamera"
+    "target_path": "vendor/motorola/devonf-motcamera",
+    "branch": "seventeen"
   },
   {
-    "repository": "YAAP/hardware_mediatek",
-    "target_path": "hardware/mediatek"
-    "branch": "sixteen"
+    "repository": "devonf-sources/android_hardware_mediatek",
+    "target_path": "hardware/mediatek",
+    "branch": "seventeen"
   },
   {
-    "repository": "YAAP/device_mediatek_sepolicy_vndr",
-    "target_path": "device/mediatek/sepolicy_vndr"
-    "branch": "sixteen"
+    "repository": "devonf-sources/android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "seventeen"
   }
 ]
