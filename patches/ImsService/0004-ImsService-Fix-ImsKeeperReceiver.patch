@@ -1,0 +1,26 @@
+From d937ae52fe5304637813d590e35dd9e064677f0e Mon Sep 17 00:00:00 2001
+From: Sarthak Roy <sarthakroy2002@gmail.com>
+Date: Mon, 17 Jun 2024 22:03:29 +0530
+Subject: [PATCH] ImsService: Fix ImsKeeperReceiver receiver
+
+Signed-off-by: Sarthak Roy <sarthakroy2002@gmail.com>
+Change-Id: I3734111308d255513107c90a80129f956311266d
+---
+ AndroidManifest.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 44b65ba..b5e3651 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -73,7 +73,7 @@
+                 <action android:name="android.telephony.ims.ImsService"/>
+             </intent-filter>
+         </service>
+-        <receiver android:exported="false" android:name="com.mediatek.ims.ImsKeeperReceiver" androidprv:trackDrawable="true">
++        <receiver android:exported="false" android:name="com.mediatek.ims.ImsKeeperReceiver">
+             <intent-filter>
+                 <action android:name="android.telephony.action.CARRIER_CONFIG_CHANGED"/>
+             </intent-filter>
+-- 
+2.54.0
