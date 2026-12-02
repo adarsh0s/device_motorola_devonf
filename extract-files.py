@@ -87,6 +87,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libalsautils.so', 'libalsautils-v31.so')
         .replace_needed('libtinyxml2.so', 'libtinyxml2-legacy.so'),
     (
+        'vendor/lib/libcodec2_mtk_vdec.so',
+        'vendor/lib/libcodec2_mtk_venc.so',
         'vendor/lib64/libcodec2_mtk_vdec.so',
         'vendor/lib64/libcodec2_mtk_venc.so'
     ): blob_fixup()
