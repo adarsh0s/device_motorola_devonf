@@ -83,8 +83,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.audio@7.0-util.so', 'android.hardware.audio@7.0-util-v32.so'),
     'vendor/lib64/hw/audio.primary.mediatek.so': blob_fixup()
         .add_needed('libstagefright_foundation-v33.so')
-        .replace_needed('libutils.so','libutils-v32.so')
-        .replace_needed('libalsautils.so','libalsautils-v31.so'),
+        .replace_needed('libutils.so', 'libutils-v32.so')
+        .replace_needed('libalsautils.so', 'libalsautils-v31.so')
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-legacy.so'),
     (
         'vendor/lib64/libcodec2_mtk_vdec.so',
         'vendor/lib64/libcodec2_mtk_venc.so'
