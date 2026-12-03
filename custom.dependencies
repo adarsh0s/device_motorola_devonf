@@ -23,5 +23,10 @@
     "repository": "devonf-sources/android_device_mediatek_sepolicy_vndr",
     "target_path": "device/mediatek/sepolicy_vndr",
     "branch": "seventeen"
+  },
+  {
+    "repository": "devonf-sources/android_vendor_bcr",
+    "target_path": "vendor/bcr",
+    "branch": "main"
   }
 ]
