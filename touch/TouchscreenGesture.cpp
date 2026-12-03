@@ -12,34 +12,37 @@
 
 #include "TouchscreenGesture.h"
 
-namespace aidl {
 namespace vendor {
 namespace lineage {
 namespace touch {
+namespace V1_0 {
+namespace implementation {
 
-ndk::ScopedAStatus TouchscreenGesture::getSupportedGestures(std::vector<Gesture>* _aidl_return) {
+Return<void> TouchscreenGesture::getSupportedGestures(getSupportedGestures_cb resultCb) {
     std::vector<Gesture> gestures;
     for (int32_t i = 0; i < std::size(kGestureNodes); ++i) {
         gestures.push_back({i, kGestureNodes[i].name, kGestureNodes[i].keycode});
     }
-    *_aidl_return = gestures;
-    return ndk::ScopedAStatus::ok();
+    resultCb(gestures);
+    return Void();
 }
 
-ndk::ScopedAStatus TouchscreenGesture::setGestureEnabled(const Gesture& gesture, bool enabled) {
-    auto rc = ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+Return<bool> TouchscreenGesture::setGestureEnabled(
+    const ::vendor::lineage::touch::V1_0::Gesture& gesture, bool enable) {
     if (gesture.id >= std::size(kGestureNodes)) {
-        return rc;
+        return false;
     }
 
-    if (android::base::WriteStringToFile(enabled ? kGestureNodes[gesture.id].enable : kGestureNodes[gesture.id].disable,
+    if (!android::base::WriteStringToFile(enable ? kGestureNodes[gesture.id].enable : kGestureNodes[gesture.id].disable,
                                           kGestureNodes[gesture.id].path)) {
-        rc = ndk::ScopedAStatus::ok();
+        LOG(ERROR) << "Writing to file " << kGestureNodes[gesture.id].path << " failed";
+        return false;
     }
-    return rc;
+    return true;
 }
 
+}  // namespace implementation
+}  // namespace V1_0
 }  // namespace touch
 }  // namespace lineage
 }  // namespace vendor
-}  // aidl

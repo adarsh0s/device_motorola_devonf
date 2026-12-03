@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 cc_binary {
-    name: "vendor.lineage.touch-service.devonf",
-    vintf_fragments: ["vendor.lineage.touch-service.devonf.xml"],
-    init_rc: ["vendor.lineage.touch-service.devonf.rc"],
+    name: "vendor.lineage.touch@1.0-service.devonf",
+    vintf_fragments: ["vendor.lineage.touch@1.0-service.devonf.xml"],
+    init_rc: ["vendor.lineage.touch@1.0-service.devonf.rc"],
+    defaults: ["hidl_defaults"],
     relative_install_path: "hw",
     proprietary: true,
     srcs: [
@@ -14,8 +15,9 @@ cc_binary {
     ],
     shared_libs: [
         "libbase",
-        "libbinder_ndk",
+        "libbinder",
+        "libhidlbase",
         "libutils",
-        "vendor.lineage.touch-V1-ndk",
+        "vendor.lineage.touch@1.0",
     ],
 }
