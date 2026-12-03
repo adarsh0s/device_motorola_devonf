@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/custom_devonf.mk
+    $(LOCAL_DIR)/yaap_devonf.mk
